@@ -15,7 +15,7 @@ runtime:
         const response = res.getBody();
 
         if (response && response.length > 0) {
-          bru.setEnvVar("restaurant_id", response[0].id)
+          bru.setVar("restaurant_id", response[0].id)
         }
 
 settings:

@@ -25,7 +25,6 @@ http:
         value: "{{kc_admin_user}}"
       - name: password
         value: "{{kc_admin_pass}}"
-  auth: inherit
 
 runtime:
   scripts:
@@ -34,7 +33,7 @@ runtime:
         const response = res.getBody();
 
         if (response && response.access_token) {
-          bru.setEnvVar("access_token", response.access_token)
+          bru.setVar("access_token", response.access_token)
           console.log("Access token successfully saved to environment!");
         }
 

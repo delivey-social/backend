@@ -26,7 +26,7 @@ runtime:
         const response = res.getBody();
 
         if (response && response.id) {
-          bru.setEnvVar("pedido_id", response.id)
+          bru.setVar("pedido_id", response.id)
         }
 
 settings:

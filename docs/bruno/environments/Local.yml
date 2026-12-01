@@ -8,11 +8,3 @@ variables:
     name: kc_admin_user
   - secret: true
     name: kc_admin_pass
-  - secret: true
-    name: access_token
-  - name: restaurant_id
-    value: 57f1556d-906b-4e69-8cf7-a04dab3e1b5c
-  - name: item_id
-    value: ae7acc42-bf0e-4bb7-8ec1-896811215b43
-  - name: pedido_id
-    value: 93c65884-cb53-4336-963e-c544721c369c
