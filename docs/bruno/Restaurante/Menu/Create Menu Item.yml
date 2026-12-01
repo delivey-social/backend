@@ -19,6 +19,16 @@ http:
       }
   auth: inherit
 
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const response = res.getBody();
+
+        if (response?.item) {
+          bru.setEnvVar("item_id", response.item.id)
+        }
+
 settings:
   encodeUrl: true
   timeout: 0
