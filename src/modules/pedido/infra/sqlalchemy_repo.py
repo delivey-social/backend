@@ -28,6 +28,8 @@ class SQLAlchemyPedidoRepository(PedidoRepository):
                     )
                     for item in model.items
                 ],
+                status=model.status,
+                metodo_pagamento=model.metodo_pagamento,
             )
             for model in result.scalars().all()
         ]
@@ -45,6 +47,8 @@ class SQLAlchemyPedidoRepository(PedidoRepository):
                 )
                 for item in pedido.items
             ],
+            status=pedido.status,
+            metodo_pagamento=pedido.metodo_pagamento,
         )
 
         self.session.add(pedido_model)
@@ -67,6 +71,8 @@ class SQLAlchemyPedidoRepository(PedidoRepository):
                 )
                 for item in model.items
             ],
+            status=model.status,
+            metodo_pagamento=model.metodo_pagamento,
         )
 
     async def delete_pedido(self, pedido_id: UUID):
@@ -81,6 +87,8 @@ class SQLAlchemyPedidoRepository(PedidoRepository):
         if model is not None:
             model.user_id = pedido.user_id
             model.restaurant_id = pedido.restaurant_id
+            model.metodo_pagamento = pedido.metodo_pagamento
+            model.status = pedido.status
 
             # Clear existing items
             model.items.clear()

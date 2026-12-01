@@ -5,6 +5,7 @@ import pytest
 from httpx import AsyncClient
 
 from src.main import app
+from src.modules.pedido.domain.pedido import MetodoPagamento
 from src.modules.pedido.infra.dependencies import get_pedido_repo
 from src.modules.pedido.infra.inmemory_repo import InMemoryPedidoRepository
 from src.modules.pedido.types import CreatePedidoRequest, CreatePedidoRequestItem
@@ -92,6 +93,7 @@ async def create_pedido(
                 quantity=1,
             )
         ],
+        metodo_pagamento=MetodoPagamento.PIX,
     )
 
     return await admin_client.post(

@@ -4,7 +4,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field
 
-from src.modules.pedido.domain.pedido import PedidoStatus
+from .domain.pedido import MetodoPagamento, PedidoStatus
 
 
 class UserGateway(ABC):
@@ -37,10 +37,8 @@ class CreatePedidoRequest(BaseModel):
     user_id: UUID
     restaurant_id: UUID
     items: Annotated[list[CreatePedidoRequestItem], Field(..., min_length=1)]
+    metodo_pagamento: MetodoPagamento
 
 
-class UpdatePedidoRequest(BaseModel):
-    user_id: UUID
-    restaurant_id: UUID
-    items: Annotated[list[CreatePedidoRequestItem], Field(..., min_length=1)]
+class UpdatePedidoRequest(CreatePedidoRequest):
     status: PedidoStatus

@@ -3,7 +3,7 @@ from uuid import uuid4
 import pytest
 from httpx import AsyncClient, Response
 
-from src.modules.pedido.domain.pedido import PedidoStatus
+from src.modules.pedido.domain.pedido import MetodoPagamento, PedidoStatus
 from src.modules.pedido.types import CreatePedidoRequestItem, UpdatePedidoRequest
 
 payload = UpdatePedidoRequest(
@@ -16,6 +16,7 @@ payload = UpdatePedidoRequest(
             quantity=2,
         )
     ],
+    metodo_pagamento=MetodoPagamento.PIX,
 )
 
 

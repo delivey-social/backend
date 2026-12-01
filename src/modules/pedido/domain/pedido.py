@@ -12,6 +12,10 @@ class PedidoStatus(Enum):
     CANCELED = "canceled"
 
 
+class MetodoPagamento(Enum):
+    PIX = "PIX"
+
+
 class PedidoItem(BaseModel):
     product_id: UUID
     quantity: int
@@ -24,3 +28,4 @@ class Pedido(BaseModel):
     restaurant_id: UUID
     items: list[PedidoItem]
     status: PedidoStatus = Field(default=PedidoStatus.PENDING)
+    metodo_pagamento: MetodoPagamento

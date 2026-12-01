@@ -15,7 +15,8 @@ http:
         "items": [{
           "product_id": "{{item_id}}",
           "quantity": 1
-        }]
+        }],
+        "metodo_pagamento": "PIX"
       }
   auth: inherit
 

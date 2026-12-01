@@ -2,7 +2,7 @@ from uuid import UUID
 
 from src.core.errors import DomainError
 
-from .domain.pedido import Pedido, PedidoItem
+from .domain.pedido import MetodoPagamento, Pedido, PedidoItem
 from .domain.repository import PedidoRepository
 from .types import (
     CreatePedidoRequest,
@@ -65,6 +65,7 @@ class PedidoService:
             user_id=data.user_id,
             restaurant_id=data.restaurant_id,
             items=items,
+            metodo_pagamento=MetodoPagamento.PIX,
         )
 
         await self.repo.save(pedido)
@@ -133,6 +134,7 @@ class PedidoService:
             restaurant_id=data.restaurant_id,
             items=items,
             status=data.status,
+            metodo_pagamento=MetodoPagamento.PIX,
         )
 
         await self.repo.update_pedido(updated_pedido)

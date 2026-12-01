@@ -4,6 +4,7 @@ from uuid import uuid4
 import pytest
 from httpx import Response
 
+from src.modules.pedido.domain.pedido import MetodoPagamento
 from src.modules.pedido.types import CreatePedidoRequest, CreatePedidoRequestItem
 
 
@@ -35,6 +36,7 @@ async def test_create_pedido_not_admin(
                 quantity=1,
             )
         ],
+        metodo_pagamento=MetodoPagamento.PIX,
     )
 
     response = await client.post(

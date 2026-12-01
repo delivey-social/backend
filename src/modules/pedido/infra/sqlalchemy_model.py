@@ -4,6 +4,7 @@ from sqlalchemy import Float, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.core.infra.sqlalchemy_base import Base
+from src.modules.pedido.domain.pedido import MetodoPagamento, PedidoStatus
 
 
 class OrderModel(Base):
@@ -13,8 +14,15 @@ class OrderModel(Base):
     user_id: Mapped[UUID] = mapped_column(nullable=False)
     restaurant_id: Mapped[UUID] = mapped_column(nullable=False)
     items: Mapped[list["OrderItemModel"]] = relationship(
-        back_populates="pedido", cascade="all, delete-orphan", lazy="selectin"
+        back_populates="pedido",
+        cascade="all, delete-orphan",
+        lazy="selectin",
     )
+    status: Mapped[PedidoStatus] = mapped_column(
+        nullable=False,
+        default="pending",
+    )
+    metodo_pagamento: Mapped[MetodoPagamento] = mapped_column(nullable=False)
 
 
 class OrderItemModel(Base):
